@@ -1,73 +1,62 @@
-# DeFi & Blockchain
+# DeFi & Blockchain Labs
 
-A collection of Python experiments exploring the mathematical foundations of blockchain systems: Bitcoin private-key probabilities, hash functions, Merkle proofs, and Proof-of-Work mining.
+Educational assignments and experiments in cryptography, blockchain protocols, Ethereum, and decentralized finance. The repository combines Python/Jupyter experiments, EVM exercises, testnet transactions, and mathematical derivations for DeFi protocols.
 
 [![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/) ![Jupyter](https://img.shields.io/badge/Jupyter-Notebooks-F37626?logo=jupyter&logoColor=white)
 
-## Projects
+## Homeworks
 
-| Project | Research focus | Methods | Status |
-|---|---|---|---|
-| [HW1 · Cryptography](homeworks/hw01-cryptography/solution.ipynb) | Bitcoin key collisions, custom hashing, Merkle membership proofs | Monte Carlo, statistics, elliptic curves, SHA-256 comparison | Completed |
-| [HW2 · Proof of Work](homeworks/hw02-proof-of-work/solution.ipynb) | Nonce search, network mining, mining difficulty | Simulations, block hashes, hash-rate experiments | Completed |
-| [HW3 · Upcoming](homeworks/hw03-upcoming/) | To be announced | — | Planned |
+| Homework | Topic | Contents |
+|---|---|---|
+| [HW01 — Cryptography](homeworks/hw01-cryptography/) | Bitcoin keys, hashing, Merkle trees | Collision probabilities, Monte Carlo experiments, custom hashing, Merkle membership proofs |
+| [HW02 — Proof of Work](homeworks/hw02-proof-of-work/) | Blockchain mining | Nonce search, mining difficulty, simulated miners, hash-rate experiments |
+| [HW03 — Ethereum and EVM](homeworks/hw03-ethereum-evm/) | EVM opcodes and Sepolia | Assembly-level average computation, testnet transfers and contract/token interactions |
+| [HW04 — DeFi Lending and AMMs](homeworks/hw04-defi-lending-amms/) | Lending, liquidations, Uniswap V2/V3 | Liquidation thresholds, leveraged ETH exposure, impermanent loss, slippage, concentrated-liquidity valuation |
 
-## HW1 — Cryptography
+## HW01 — Cryptography
 
-**Question:** How small is the risk that a randomly generated Bitcoin private key duplicates an existing one?
+Study Bitcoin private-key collision probabilities using theoretical estimates and smaller elliptic-curve groups, and test hash-function properties and Merkle membership proofs.
 
-For a key space of approximately `n−1` valid private keys and `N` existing keys, the first-order probability is approximately `P ≈ N / (n−1)`. The experiment investigates this estimate by experimenting with smaller elliptic-curve groups and comparing theory to observed collisions.
+[Notebook](homeworks/hw01-cryptography/solution.ipynb) · [Assignment](homeworks/hw01-cryptography/assignment.md) · [Notes](homeworks/hw01-cryptography/README.md)
 
 ![Merkle proof for tx2](assets/merkle-proof.svg)
 
-*Merkle proof illustration: verify tx2 using the sibling hash of tx1 and the hash of the tx3/tx4 subtree.*
+*Merkle membership verification with sibling hashes.*
 
-Other experiments: testing an custom hash function for determinism, performance, avalanche effect, uniformity, chi-squared statistic, collisions and output-bit balance; implementing Merkle proof generation and membership verification.
+## HW02 — Proof of Work
 
-**Important:** A home-built hash is not suitable for production cryptographic security. Statistical tests do not establish collision or preimage resistance.
+Simulate nonce searches and compare miners with different hash rates and difficulty settings. With an idealized target of `d` leading hexadecimal zeroes, each attempt succeeds with probability `16^(-d)`, giving an expected `16^d` attempts.
 
-**Explore:** [HW1 notebook](homeworks/hw01-cryptography/solution.ipynb) · [Task description](homeworks/hw01-cryptography/assignment.md)
+[Notebook](homeworks/hw02-proof-of-work/solution.ipynb) · [Notes](homeworks/hw02-proof-of-work/README.md)
 
-## HW2 — Proof of Work
+The mining examples use the third-party [BlockchainExample](https://github.com/0xBoringWozniak/BlockchainExample) project.
 
-**Question:** How do miner hash rates and difficulty influence block discovery?
+## HW03 — Ethereum and EVM
 
-Experiments include block construction, a Proof-of-Work nonce search, different peer hash rates and observed mining times across difficulty settings. For a simplified target requiring `d` leading hex zeroes in an ideal hash, a single independent attempt succeeds with probability `16^(−d)`, so the expected number of attempts is `16^d`.
+Implement calldata validation and a signed integer average using EVM opcodes, then work with the Ethereum Sepolia test network: receiving test ETH, sending a transfer, interacting with a smart contract, and minting a test ERC-20 token.
 
-**Dependency:** [BlockchainExample](https://github.com/0xBoringWozniak/BlockchainExample) — third-party blockchain implementation used in the mining experiments.
+[EVM opcode solution](homeworks/hw03-ethereum-evm/solution.txt) · [Task descriptions and transaction links](homeworks/hw03-ethereum-evm/README.md)
 
-**Explore:** [Open the HW2 notebook](homeworks/hw02-proof-of-work/solution.ipynb) · [Experiment notes](homeworks/hw02-proof-of-work/README.md)
+## HW04 — DeFi Lending and AMMs
 
-## Skills
+Derive lending-market liquidation prices and leveraged ETH exposure; study the Uniswap V2 constant-product AMM, impermanent loss and trade slippage; and derive the piecewise value of a concentrated-liquidity position in Uniswap V3.
 
-`Python` · `Jupyter` · `Monte Carlo` · `Probability & statistics` · `Hash functions` · `Merkle trees` · `Blockchain` · `Proof of Work` · `SageMath` · `Data visualization`
+[Mathematical solutions](homeworks/hw04-defi-lending-amms/solution.md) · [Assignment](homeworks/hw04-defi-lending-amms/assignment.md)
 
 ## Repository structure
 
 ```text
-.
-├── README.md
-├── homeworks/
-│   ├── hw01-cryptography/
-│   │   ├── README.md
-│   │   ├── solution.ipynb
-│   │   └── assignment.md
-│   ├── hw02-proof-of-work/
-│   │   ├── README.md
-│   │   └── solution.ipynb
-│   └── hw03-upcoming/
-│       └── README.md
-└── .gitignore
+homeworks/
+├── hw01-cryptography/        # Notebook, assignment and notes
+├── hw02-proof-of-work/       # Notebook and notes
+├── hw03-ethereum-evm/        # EVM opcode source and testnet evidence
+└── hw04-defi-lending-amms/   # Problem statements and math solutions
 ```
 
-## Running the experiments
+## Tools and concepts
 
-Open the notebooks in Jupyter. Some HW1 cells require a **SageMath kernel**; HW2 uses the third-party **BlockchainExample** implementation linked above. Saved outputs are included, and execution environments may need adjustment depending on local dependencies.
+Python · Jupyter · SageMath · Probability & statistics · Monte Carlo · Hash functions · Merkle trees · Bitcoin · Proof of Work · Ethereum · EVM · Sepolia · ERC-20 · Lending markets · Uniswap V2/V3
 
-## Roadmap
+## Reproducibility
 
-- [x] HW1 — Cryptography and Merkle proofs
-- [x] HW2 — Proof-of-Work experiments
-- [ ] HW3 — Next blockchain experiment
-- [ ] Add reproducible environment setup
-- [ ] Add selected plots and experiment comparisons to the overview
+HW01 and HW02 use Jupyter notebooks; some HW01 cells require SageMath, and HW02 relies on the linked third-party blockchain implementation. HW03 includes EVM opcode source and transaction references on the Sepolia testnet. HW04 contains analytical derivations and does not require code execution. All on-chain activity in HW03 is on a test network.
