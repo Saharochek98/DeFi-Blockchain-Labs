@@ -50,23 +50,37 @@ $$\boxed{IL(\gamma)=\frac{2\sqrt\gamma}{1+\gamma}-1}.$$
 
 ## Problem 4 — Pool size for a 100 ETH swap
 
-With `p₀ = Y₀/X₀ = 2000`, after 100 ETH enters the pool (without fees):
+Let \(X_0\) and \(Y_0\) be the initial ETH and USDC reserves, respectively. The initial spot price is \(p_0=Y_0/X_0=2000\ \mathrm{USDC/ETH}\). Assume no swap fee, as in the constant-product model used here.
+
+After selling \(\Delta X=100\) ETH to the pool,
 
 $$X_1=X_0+100,\qquad Y_1=\frac{X_0Y_0}{X_0+100}.$$
 
-For the **final spot price** `p₁ = Y₁/X₁`,
+The trader receives
 
-$$\frac{p_1}{p_0}=\left(\frac{X_0}{X_0+100}\right)^2.$$
+$$\Delta Y=Y_0-Y_1=\frac{100Y_0}{X_0+100}.$$
 
-Requiring `(p₀-p₁)/p₀ < 0.001` gives
+The **average execution price of this swap** (rather than the final marginal pool price) is
 
-$$\left(\frac{X_0}{X_0+100}\right)^2>0.999,$$
+$$p_{\mathrm{exec}}=\frac{\Delta Y}{100}=\frac{Y_0}{X_0+100}.$$
 
-$$\boxed{X_0>\frac{100\sqrt{0.999}}{1-\sqrt{0.999}}\approx199{,}849.99\ \mathrm{ETH}}.$$
+Its relative deterioration from the initial quote is
 
-Therefore,
+$$s=\frac{p_0-p_{\mathrm{exec}}}{p_0}=1-\frac{X_0}{X_0+100}=\frac{100}{X_0+100}.$$
 
-$$\boxed{Y_0=2000X_0>399{,}699{,}975\ \mathrm{USDC}\quad\text{(approximately)}}.$$
+The required strict inequality is
+
+$$\frac{100}{X_0+100}<0.001
+\quad\Longleftrightarrow\quad
+\boxed{X_0>99{,}900\ \mathrm{ETH}}.$$
+
+Since \(Y_0=2000X_0\),
+
+$$\boxed{Y_0>199{,}800{,}000\ \mathrm{USDC}},\qquad Y_0=2000X_0.$$
+
+The boundary values give exactly 0.1% slippage, so the reserves must be strictly larger (e.g., 100,000 ETH and 200,000,000 USDC give approximately 0.0999001% slippage).
+
+For comparison, the final marginal spot price is \(p_1=p_0(X_0/(X_0+100))^2\). It is not the average transaction price and is not used for the requested constraint.
 
 ## Problem 5 — Uniswap V3 position value
 
